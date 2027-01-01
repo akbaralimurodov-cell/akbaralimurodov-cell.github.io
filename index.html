@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Workflow automation portfolio focused on n8n, CRM processes, webhooks and practical AI integrations.">
+  <meta name="theme-color" content="#101114">
+  <title>Workflow Automation | Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101114;
+      --panel: #17191e;
+      --panel-2: #1d2026;
+      --text: #f5f6f7;
+      --muted: #a5aab4;
+      --line: rgba(255,255,255,.10);
+      --accent: #b8d8ca;
+      --accent-2: #d9e8e1;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(900px 550px at 85% -10%, rgba(184,216,202,.11), transparent 60%), var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:24px 0; border-bottom:1px solid var(--line); }
+    .brand { display:flex; gap:11px; align-items:center; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .mark { width:30px; height:30px; border:1px solid rgba(184,216,202,.55); border-radius:10px; display:grid; place-items:center; color:var(--accent); font-size:14px; }
+    .navlinks { display:flex; gap:24px; color:var(--muted); font-size:13px; }
+    .navlinks a:hover, .text-link:hover { color:var(--accent-2); }
+    .hero { padding:94px 0 74px; display:grid; grid-template-columns:1.5fr .8fr; gap:55px; align-items:center; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.16em; font-size:11px; font-weight:700; }
+    h1 { margin:17px 0 18px; max-width:730px; font-size:clamp(42px, 6vw, 68px); line-height:1.03; letter-spacing:-.055em; font-weight:650; }
+    .hero p { color:var(--muted); max-width:650px; font-size:17px; margin:0; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius:999px; padding:12px 18px; border:1px solid var(--line); font-size:13px; font-weight:650; transition:.2s ease; }
+    .btn.primary { background:var(--accent); color:#101714; border-color:var(--accent); }
+    .btn:hover { transform:translateY(-2px); }
+    .hero-card { border:1px solid var(--line); border-radius:22px; padding:24px; background:linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); box-shadow:0 24px 80px rgba(0,0,0,.22); }
+    .card-label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.14em; }
+    .hero-card h2 { font-size:22px; letter-spacing:-.03em; margin:12px 0 8px; }
+    .hero-card p { font-size:13px; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+    .pill { border:1px solid var(--line); border-radius:999px; padding:6px 10px; color:#d8dbe0; font-size:11px; }
+    section { padding:54px 0; border-top:1px solid var(--line); }
+    .section-head { display:flex; justify-content:space-between; gap:25px; align-items:end; margin-bottom:25px; }
+    .section-head h2 { margin:7px 0 0; font-size:clamp(28px, 4vw, 39px); letter-spacing:-.045em; line-height:1.1; }
+    .section-head p { color:var(--muted); max-width:440px; font-size:13px; margin:0; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .project { border:1px solid var(--line); background:var(--panel); border-radius:18px; padding:21px; min-height:250px; display:flex; flex-direction:column; }
+    .project-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .number { color:var(--accent); font-size:12px; letter-spacing:.08em; }
+    .status { border:1px solid rgba(184,216,202,.3); color:var(--accent-2); background:rgba(184,216,202,.07); padding:4px 8px; border-radius:999px; font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
+    .project h3 { font-size:19px; line-height:1.2; margin:22px 0 9px; letter-spacing:-.025em; }
+    .project p { font-size:13px; color:var(--muted); margin:0 0 17px; }
+    .flow { margin-top:auto; display:flex; flex-wrap:wrap; align-items:center; gap:6px; color:#dfe3e8; font-size:10px; }
+    .node { border:1px solid var(--line); border-radius:7px; padding:5px 7px; background:var(--panel-2); }
+    .arrow { color:var(--accent); }
+    .note { margin-top:15px; border-left:2px solid var(--accent); padding:10px 13px; background:rgba(184,216,202,.055); color:#c9ced5; font-size:12px; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .info { border:1px solid var(--line); background:var(--panel); border-radius:18px; padding:23px; }
+    .info h3 { margin:0 0 12px; font-size:17px; }
+    .info p, .info li { color:var(--muted); font-size:13px; }
+    ul.clean { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+    ul.clean li::before { content:"•"; color:var(--accent); margin-right:10px; }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .step { border-top:1px solid var(--accent); padding:14px 5px 0; }
+    .step b { display:block; font-size:13px; margin-bottom:5px; }
+    .step span { color:var(--muted); font-size:12px; }
+    .contact { display:flex; justify-content:space-between; align-items:center; gap:25px; padding:30px; border:1px solid rgba(184,216,202,.25); background:linear-gradient(120deg, rgba(184,216,202,.10), rgba(255,255,255,.025)); border-radius:22px; }
+    .contact h2 { margin:7px 0; font-size:30px; letter-spacing:-.04em; }
+    .contact p { margin:0; color:var(--muted); font-size:13px; }
+    footer { padding:28px 0 38px; color:#858b95; font-size:11px; display:flex; justify-content:space-between; gap:15px; }
+    .edit { color:#e5d4a5; }
+    @media (max-width:780px) {
+      .hero { grid-template-columns:1fr; padding:65px 0 50px; gap:30px; }
+      .grid { grid-template-columns:1fr; }
+      .two-col { grid-template-columns:1fr; }
+      .steps { grid-template-columns:1fr 1fr; }
+      .section-head { display:block; }
+      .section-head p { margin-top:12px; }
+      .contact { align-items:flex-start; flex-direction:column; }
+      .navlinks { gap:12px; font-size:11px; }
+    }
+    @media (max-width:430px) {
+      .wrap { width:min(100% - 28px, var(--max)); }
+      .navlinks a:nth-child(2) { display:none; }
+      .steps { grid-template-columns:1fr 1fr; }
+      footer { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">W</span><span>Workflow Automation</span></a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#approach">Approach</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">n8n · CRM · Workflow Integrations</div>
+        <h1>Less repetitive work.<br>More room to grow.</h1>
+        <p>I'm building practical workflow automation solutions for small businesses — connecting forms, spreadsheets, CRMs and email tools to make everyday processes more organized.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explore sample projects <span>↗</span></a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="card-label">Current focus</div>
+        <h2>Reliable business workflows</h2>
+        <p>My learning and demo work currently focuses on lead intake, follow-up processes, CRM updates and practical API connections.</p>
+        <div class="pill-row">
+          <span class="pill">n8n</span><span class="pill">Webhooks</span><span class="pill">Google Sheets</span><span class="pill">CRM</span><span class="pill">REST APIs</span>
+        </div>
+      </aside>
+    </div>
+
+    <section id="work">
+      <div class="section-head">
+        <div><div class="eyebrow">Selected work</div><h2>Sample automation projects</h2></div>
+        <p>These are proposed demonstration builds, not completed client engagements. Each project will be updated with a working demo and test evidence after it is built.</p>
+      </div>
+      <div class="grid">
+        <article class="project">
+          <div class="project-top"><span class="number">01 / LEAD OPERATIONS</span><span class="status">Planned demo</span></div>
+          <h3>Lead Capture & Follow-up</h3>
+          <p>Collect website enquiries, validate contact details, organize new leads and prepare a follow-up notification for the business team.</p>
+          <div class="flow"><span class="node">Web form</span><span class="arrow">→</span><span class="node">n8n</span><span class="arrow">→</span><span class="node">CRM / Sheet</span><span class="arrow">→</span><span class="node">Alert</span></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="number">02 / CUSTOMER SUPPORT</span><span class="status">Planned demo</span></div>
+          <h3>AI Support Assistant</h3>
+          <p>Classify incoming questions, look up approved business information and route uncertain or sensitive requests to a person.</p>
+          <div class="flow"><span class="node">Message</span><span class="arrow">→</span><span class="node">AI + KB</span><span class="arrow">→</span><span class="node">Review</span><span class="arrow">→</span><span class="node">Reply</span></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="number">03 / DOCUMENTS</span><span class="status">Planned demo</span></div>
+          <h3>Invoice Data Extraction</h3>
+          <p>Extract key invoice fields, validate totals and dates, then send uncertain records for human approval before saving.</p>
+          <div class="flow"><span class="node">PDF</span><span class="arrow">→</span><span class="node">Extraction</span><span class="arrow">→</span><span class="node">Validation</span><span class="arrow">→</span><span class="node">Approval</span></div>
+        </article>
+      </div>
+      <div class="note"><strong>Transparency:</strong> The projects above are portfolio plans and workflow concepts. They are not represented as completed builds, paid client work or production deployments.</div>
+    </section>
+
+    <section id="approach">
+      <div class="section-head">
+        <div><div class="eyebrow">What I focus on</div><h2>Simple, testable automation</h2></div>
+        <p>I aim to keep workflows understandable, test edge cases and include human review where an automated action could affect a customer or a business record.</p>
+      </div>
+      <div class="two-col">
+        <div class="info">
+          <h3>Tools I'm learning</h3>
+          <ul class="clean"><li>n8n workflow automation</li><li>Webhooks and REST API basics</li><li>JSON data handling</li><li>Google Sheets and email integrations</li><li>CRM workflow concepts</li></ul>
+        </div>
+        <div class="info">
+          <h3>How I approach a task</h3>
+          <ul class="clean"><li>Understand the current business process</li><li>Define a small, measurable scope</li><li>Build and test with sample data</li><li>Document limitations and handover steps</li><li>Escalate uncertain cases to a person</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><div class="eyebrow">Working process</div><h2>Clear from start to handover</h2></div></div>
+      <div class="steps">
+        <div class="step"><b>01 · Discover</b><span>Understand the task and expected result.</span></div>
+        <div class="step"><b>02 · Map</b><span>Outline triggers, data and workflow steps.</span></div>
+        <div class="step"><b>03 · Test</b><span>Use sample cases and handle errors.</span></div>
+        <div class="step"><b>04 · Handover</b><span>Explain setup, limits and maintenance.</span></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div><div class="eyebrow">Get in touch</div><h2>Have a repetitive task?</h2><p>Share the process you want to simplify. We can start with a small, clearly defined task.</p></div>
+        <a class="btn primary" href="mailto:YOUR_EMAIL@example.com">Email me ↗</a>
+      </div>
+      <p class="edit" style="font-size:11px;margin:12px 3px 0">Before publishing: replace YOUR_EMAIL@example.com and add your real name and links.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> YOUR NAME · Workflow Automation</span>
+    <span>Built as an independent learning portfolio · No client results are claimed</span>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
